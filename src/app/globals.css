@@ -1,26 +1,260 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-blue: #185FA5;
+  --color-tech-purple: #534AB7;
+  --color-deep-teal: #0F6E56;
+  --color-slate-gray: #5F5E5A;
+  --color-dark-bg: #0F1419;
+  --color-card-bg: #1a1f2e;
+  --color-card-hover: #242b3d;
+  --color-border-gray: #2A2F3A;
+  --color-footer-bg: #080b10;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0F1419;
+  color: #5F5E5A;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+section {
+  width: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0F1419;
+}
+::-webkit-scrollbar-thumb {
+  background: #185FA5;
+  border-radius: 3px;
+}
+
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.animate-fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-fade-in {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.animate-fade-in.visible {
+  opacity: 1;
+}
+
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+}
+.card-3d:hover {
+  transform: rotateY(3deg) rotateX(-3deg) translateZ(10px);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotateY(0deg); }
+  50% { transform: translateY(-20px) rotateY(10deg); }
+}
+
+@keyframes rotate3d {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(0deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(24,95,165,0.3); }
+  50% { box-shadow: 0 0 40px rgba(24,95,165,0.6), 0 0 60px rgba(83,74,183,0.3); }
+}
+
+@keyframes counter-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.float-animate {
+  animation: float 4s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.expandable-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+  opacity: 0;
+}
+.expandable-content.expanded {
+  max-height: 800px;
+  opacity: 1;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes navGlow {
+  0%, 100% { opacity: 0.5; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.6); }
+}
+
+@keyframes shieldPulse {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(24,95,165,0.5)); }
+  50%       { filter: drop-shadow(0 0 45px rgba(24,95,165,0.95)) drop-shadow(0 0 70px rgba(83,74,183,0.45)); }
+}
+.shield-pulse { animation: shieldPulse 3s ease-in-out infinite; }
+
+@keyframes spotlightPulse {
+  0%, 100% { opacity: 0.65; }
+  50%       { opacity: 1; }
+}
+.nav-spotlight { animation: spotlightPulse 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .parallax-element {
+    transform: none !important;
+  }
+}
+
+/* Hero responsive overrides */
+@media (max-width: 768px) {
+  .hero-cta-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.875rem !important;
+  }
+  .hero-cta-row button {
+    width: 100% !important;
+    min-width: unset !important;
+    white-space: normal !important;
+  }
+}
+
+/* Services grid responsive */
+@media (max-width: 480px) {
+  .services-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ============================================
+   GLOBAL: No horizontal scroll on any device
+   ============================================ */
+html {
+  overflow-x: hidden;
+}
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* ============================================
+   HERO: Responsive gap (overrides inline 4rem)
+   ============================================ */
+.hero-inner {
+  gap: 1.5rem !important;
+}
+@media (min-width: 640px) {
+  .hero-inner {
+    gap: 2.5rem !important;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-inner {
+    gap: 4rem !important;
+  }
+}
+
+/* Hero: give content breathing room & let it grow freely on mobile */
+@media (max-width: 767px) {
+  #home {
+    min-height: auto !important;
+    padding-bottom: 3rem !important;
+  }
+}
+
+/* Shield always visible on all screen sizes */
+
+/* ============================================
+   PROJECTS: Fix 360px minmax → horizontal scroll
+   ============================================ */
+/* Mobile: single column */
+.projects-grid {
+  grid-template-columns: 1fr !important;
+}
+/* Tablet: 2 columns once we have room */
+@media (min-width: 600px) {
+  .projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  }
+}
+/* Desktop: restore original 360px minmax */
+@media (min-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)) !important;
+  }
+}
+
+/* ============================================
+   SERVICES: 2-col between 481px–767px
+   ============================================ */
+@media (min-width: 481px) and (max-width: 767px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ============================================
+   CONTACT: info sidebar grows on mobile
+   ============================================ */
+.contact-info-col {
+  flex: 1 1 300px !important;
 }
